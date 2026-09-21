@@ -48,3 +48,53 @@ table{
 	 justify-content:center;
 	 align-items:center;
 }
+
+fieldset{
+	 border:1px solid var(--steel_gray_100);
+	 border-radius:5px;
+}
+fieldset:not(:last-child){
+	 margin-bottom:20px;
+}
+legend{
+	 font-weight:600;
+}
+table{
+	 width:100%;
+	 border-collapse:collapse;
+}
+table th,
+table td{
+	 text-align:left;
+	 padding:10px;
+	 padding-left:20px;
+	 padding-right:20px;
+	 font-size:12px;
+}
+table th{
+	 font-weight:500;
+}
+table td{
+	 color:var(--steel_gray_400);
+}
+table tr:not(:last-child), table thead{
+	 border-bottom:1px solid var(--steel_gray_100);
+}
+table a{
+	 text-decoration:none;
+	 font-weight:600;
+	 color:var(--theme_bluish_color);
+}
+table button{
+	 border:2px solid var(--steel_gray_100);
+	 border-radius:3px;
+	 min-width:5em;
+	 font-weight:500;
+}
+table tbody tr{
+	 cursor:pointer;
+	 position:relative;
+}
+table tbody tr:hover{
+	 background-color:var(--steel_gray_40);
+}
