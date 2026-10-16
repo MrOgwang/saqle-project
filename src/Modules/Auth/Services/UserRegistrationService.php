@@ -3,23 +3,12 @@ namespace App\Modules\Auth\Services;
 
 use SaQle\Auth\Interfaces\UserRegistrationInterface;
 use SaQle\Core\Support\{Emits, Db};
-use SaQle\Auth\Services\{
-	 VerificationCodeService, 
-	 ContactService, 
-	 AccountValidationService
-};
 use SaQle\Core\Services\IService;
 use App\Modules\Auth\Models\{User, Contact};
 use SaQle\Core\Support\Queue;
 use App\Modules\Auth\Notifications\WelcomeEmail;
 
 class UserRegistrationService implements IService, UserRegistrationInterface {
-
-	 public function __construct(
-	 	 private VerificationCodeService  $code_service,
-	 	 private ContactService           $contact_service,
-	 	 private AccountValidationService $acc_validation_service
-	 ){}
 
      #[Emits(after: ['user.registered'])]
 	 public function register(...$data) : mixed {

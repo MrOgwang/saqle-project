@@ -8,17 +8,7 @@ use SaQle\Core\Modules\{
 };
 use SaQle\App\App;
 use SaQle\Core\Services\Providers\ServiceProvider;
-use SaQle\Auth\Interfaces\{
-     VerificationCodeRepositoryInterface,
-     UserRepositoryInterface,
-     ContactRepositoryInterface,
-     UserRegistrationInterface
-};
-use App\Modules\Auth\Repositories\{
-     EloquentVerificationCodeRepository,
-     EloquentUserRepository,
-     EloquentContactRepository
-};
+use SaQle\Auth\Interfaces\UserRegistrationInterface;
 use App\Modules\Auth\Services\UserRegistrationService;
 use App\Modules\Auth\Validators\FullNameValidator;
 use SaQle\Auth\Events\{
@@ -43,21 +33,6 @@ class Auth extends Module {
 	 public function register(App $app): void {
 
 	 	 //register to DI container
-	 	 $app->container->bind(
-             VerificationCodeRepositoryInterface::class, 
-             EloquentVerificationCodeRepository::class
-         );
-
-         $app->container->bind(
-             UserRepositoryInterface::class, 
-             EloquentUserRepository::class
-         );
-
-         $app->container->bind(
-             ContactRepositoryInterface::class, 
-             EloquentContactRepository::class
-         );
-
          $app->container->bind(
              UserRegistrationInterface::class, 
              UserRegistrationService::class

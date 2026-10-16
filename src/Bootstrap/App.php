@@ -1,9 +1,6 @@
 <?php
 
 use SaQle\App\App;
-use App\Providers\{
-    SharedTemplateContext
-};
 use SaQle\Core\Support\Environment;
 use SaQle\Routing\Middleware\{
      CanonicalUrlMiddleware
@@ -15,9 +12,6 @@ use SaQle\Http\Request\RequestScope;
  return 
  App::http(dirname(__DIR__, 2))
  ->environment(Environment::DEVELOPMENT)
- ->providers(
-     SharedTemplateContext::class
- )
  ->cors(fn($cors) => $cors
      ->allow_origins('*')
      ->allow_credentials()
