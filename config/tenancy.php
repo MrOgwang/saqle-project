@@ -1,10 +1,5 @@
 <?php
 
-/**
- * These are configurations for multitenancy
- * setup
- * */
-
 use SaQle\Auth\Models\BaseTenant;
 use SaQle\Auth\Identity\Tenant\Providers\DefaultTenantProvider;
 
@@ -12,23 +7,19 @@ return [
 
      /**
       * -----------------------------------------------------
-      * ENABLE/DISABLE MULTITENANCY
-      * ---------------------------------------------------------
-      * 
-      * Turn this on/off before any migrations are run to enable
-      * or disanle multi tenancy
-      * 
+      * MULTITENANCY
+      * ----------------------------------------------------
+      * Enable or disable multitenancy for the
+      * application
       * */
-     'enabled' => false,
+     'enabled' => env('TENANCY_ENABLED'),
 
      /**
       * ------------------------------------------------
       * TENANT IDENTIFICATION
       * ------------------------------------------------
-      * 
-      * Resolvers are executed in order. The first resolver that
-      * returns a non-null value wins.
-      * 
+      * Resolvers are executed in ascending priority order. 
+      * The first resolver that returns a non-null value wins.
       * */
      'resolvers' => [
 
@@ -47,7 +38,7 @@ return [
           * */
          [
              'resolver' => 'header',
-             'enabled'  => true,
+             'enabled'  => false,
              'key'      => 'X-Tenant',
              'priority' => 2
          ],
@@ -59,7 +50,7 @@ return [
           * */
          [
              'resolver' => 'subdomain',
-             'enabled'  => true,
+             'enabled'  => false,
              'key'      => '',
              'priority' => 4
          ],
@@ -71,7 +62,7 @@ return [
           * */
          [
              'resolver' => 'path',
-             'enabled'  => true,
+             'enabled'  => false,
              'key'      => 'tenant',
              'priority' => 3
          ],
@@ -89,40 +80,26 @@ return [
      ],
 
      /**
-      * --------------------------------------------------
-      * TENANT PROVIDER
-      * -------------------------------------------------
-      * 
-      * The tenant provider takes in a Tenant ID and returns
-      * an instance of a tenant object to be injected into
-      * your request as the session tenant.
-      * 
-      * This allows you to define how the session tenant is
-      * to be represented in your application
-      * 
-      * */
-     'tenant_provider' => DefaultTenantProvider::class,
-
-     /**
       * ------------------------------------------------
-      * TENANT MODEL
+      * TENANT SETTINGS
       * ------------------------------------------------
-      * 
-      * This model represents a tenant object. Defaults to BaseTenant
-      * 
       * */
-     'model_class' => BaseTenant::class,
+     'tenant' => [
+         'model' => BaseTenant::class,
+         'provider' => DefaultTenantProvider::class
+     ],
 
      /**
       * ---------------------------------------------
-      * CACHE TENANT
+      * TENANT CACHING
       * ----------------------------------------------
-      * 
-      * To avoid resolving the tenant on every request,
-      * turn this to true in order for the tenant to be cached to session
-      * 
+      * Cache resolved tenant id to avoid unnecessary
+      * tenant resolution on subsequent requests.
       * */
-     'cache_session' => true,
+     'cache' => [
+         'enabled' => true,
+         'store' => 'session',
+     ],
 ];
 
 ?>

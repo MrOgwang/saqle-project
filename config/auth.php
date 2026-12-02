@@ -1,93 +1,57 @@
 <?php
 
-/**
- * Authentication and authorization configurations
- * */
-
-use App\Modules\Auth\Models\User;
-use App\Modules\Auth\Services\AuthenticationService;
+use SaQle\Auth\Models\BaseUser;
+use SaQle\Auth\Services\AuthenticationService;
 use SaQle\Auth\Identity\User\Providers\DefaultUserProvider;
 
 return [
-	 /**
-	  * --------------------------------------------
-	  * LOG IN STRATEGIES
-	  * -------------------------------------------
-	  * 
-	  * These are all the ways you would like 
-	  * the users of your application to log into your app
-	  * 
-	  * */
-	 'strategies' => [
-	 	 'default' => 'password',
-	 	 'all'     => ['password', 'google', 'link']
-	 ],
+	 /*
+     *------------------------------------------------
+     * DEFAULT AUTHENTICATION STRATEGY
+     *------------------------------------------------
+     */
+     'defaults' => [
+         'strategy' => 'password',
+     ],
 
-	 /**
-      * --------------------------------------------------
-      * USER PROVIDER
-      * -------------------------------------------------
-      * 
-      * The user provider takes in a User ID and returns
-      * an instance of a user object to be injected into
-      * your request as the session user.
-      * 
-      * This allows you to define how the session user is
-      * to be represented in your application
-      * 
-      * */
-	 'user_provider' => DefaultUserProvider::class,
+	 /*
+     *-----------------------------------------
+     * AUTHENTICATION STRATEGIES
+     *-----------------------------------------
+     */
+     'strategies' => [
+         'enabled' => [
+             'password',
+             'google',
+             'link',
+         ],
+     ],
 
-	 /**
-      * -------------------------------------------------
-      * LOG IN ROUTE
-      * -------------------------------------------------
-      * 
-      * The name of the route responsible for signing in
-      * users into your application
-      * 
-      * */
-	 'login_route' => 'app.login.form',
+     /*
+     *-------------------------------------------------
+     * USER CONFIGURATION
+     *-------------------------------------------------
+     */
+     'users' => [
+         'model' => BaseUser::class,
+         'provider' => DefaultUserProvider::class,
+         'backend' => AuthenticationService::class,
+     ],
 
-	 /**
-      * -------------------------------------------------
-      * LOG OUT ROUTE
-      * -------------------------------------------------
-      * 
-      * The name of the route responsible for signing out
-      * users
-      * 
-      * */
-	 'logout_route' => 'app.logout',
-
-	 /**
-	  * ------------------------------------------------
-	  * MODEL CLASS
-	  * ------------------------------------------------
-	  * 
-	  * This is the model that represents a user object
-	  * in your application. 
-	  * 
-	  * This class must implement a UserInterface
-	  * 
-	  * */
-	 'model_class' => User::class,
-
-	 /**
-      * ------------------------------------------------------
-      * BACKEND CLASS
-      * ------------------------------------------------------
-      * 
-      * This is the service class responsible for user authentication
-      * */
- 	 'backend_class' => AuthenticationService::class,
+     /*
+     *-----------------------------------------------
+     * AUTHENTICATION ROUTES
+     *----------------------------------------------
+     */
+     'routes' => [
+         'login' => null,
+         'logout' => null,
+     ],
 
  	 /**
  	  * ------------------------------------------------------------
- 	  * PASSWORDS
+ 	  * PASSWORDS HASHING
  	  * -----------------------------------------------------------
- 	  * 
- 	  * Preferred password hashing strategies for your app
  	  * */
  	 'passwords' => [
  	 	 'default' => [
@@ -99,17 +63,64 @@ return [
 		     ],
  	 	 ]
  	 ],
-     
-     //the jwt token key
- 	 'jwt_key' => env('jwt_key', ''),
 
- 	 /**
- 	  * When a jwt token is issued, this is the number of minutes it is to remain valid.
- 	  * Defaults to 5 minutes
- 	  * */
- 	 'jwt_ttl' => env('jwt_ttl', 5),
+ 	 /*
+     *------------------------------------------------
+     * PASSWORD RESET
+     *-----------------------------------------------
+     */
+     'password_reset' => [
+         'enabled' => true,
+         'token_expiry' => 3600, //seconds
+         'throttle' => 3600, //seconds
+     ],
 
- 	 //the jwt issuer
- 	 'jwt_iss' => env('jwt_iss', '')
+     /*
+     *--------------------------------------------
+     * ACCOUNT VERIFICATION
+     *--------------------------------------------
+     */
+     'verification' => [
+         'enabled' => false,
+         'expiry' => 3600, //seconds
+     ],
+
+     /*
+     *--------------------------------------------
+     * REMEMBER ME
+     *--------------------------------------------
+     */
+     'remember_me' => [
+         'enabled' => true,
+         'lifetime' => 2592000, //seconds
+     ],
+
+     /*
+     *--------------------------------------------
+     * TOKEN CONFIGURATION
+     *-------------------------------------------
+     */
+     'tokens' => [
+         'jwt' => [
+             'secret' => env('JWT_SECRET'),
+             'issuer' => env('JWT_ISSUER'),
+             'audience' => env('JWT_AUDIENCE'),
+             'algorithm' => 'HS256',
+             'ttl' => env('JWT_TTL'), //seconds
+             'leeway' => 0,
+         ],
+     ],
+
+     /*
+     *--------------------------------------------
+     * AUTHENTICATION SECURITY
+     *-------------------------------------------
+     */
+     'security' => [
+         'login' => [
+             'max_attempts' => 5,
+             'lockout_duration' => 900, //seconds
+         ],
+     ]
  ]
 ?>
